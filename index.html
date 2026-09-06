@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator Sederhana</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 150px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 20px;
+        }
+
+        #hasil {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Kalkulator Sederhana</h1>
+
+    <input type="number" id="angka1" placeholder="Angka pertama">
+    <br>
+
+    <input type="number" id="angka2" placeholder="Angka kedua">
+    <br><br>
+
+    <button onclick="hitung('+')">+</button>
+    <button onclick="hitung('-')">−</button>
+    <button onclick="hitung('*')">×</button>
+    <button onclick="hitung('/')">÷</button>
+
+    <h2 id="hasil">Hasil: -</h2>
+
+    <script>
+        function hitung(operator) {
+            let a = Number(document.getElementById("angka1").value);
+            let b = Number(document.getElementById("angka2").value);
+            let hasil;
+
+            if (operator === '+') {
+                hasil = a + b;
+            } else if (operator === '-') {
+                hasil = a - b;
+            } else if (operator === '*') {
+                hasil = a * b;
+            } else if (operator === '/') {
+                hasil = b === 0 ? "Tidak bisa dibagi 0" : a / b;
+            }
+
+            document.getElementById("hasil").innerText = "Hasil: " + hasil;
+        }
+    </script>
+
+</body>
+</html>
